@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      color: #202124;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #5f6368;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .secondary {
+      background: #f1f3f4;
+    }
+
+    .primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h3>Telegram Bot Token</h3>
+
+  <p>
+    BotFather에서 발급받은 Bot Token을 입력하세요.
+    Token은 Google Sheet에 저장되지 않고 Script Properties에 저장됩니다.
+  </p>
+
+  <input
+    id="token"
+    type="password"
+    placeholder="123456789:ABC..."
+    autocomplete="off"
+    spellcheck="false"
+  >
+
+  <div id="status"></div>
+
+  <div class="actions">
+
+    <button
+      class="secondary"
+      onclick="google.script.host.close()"
+    >
+      취소
+    </button>
+
+    <button
+      id="saveButton"
+      class="primary"
+      onclick="saveToken()"
+    >
+      저장 및 연결 확인
+    </button>
+
+  </div>
+
+
+  <script>
+
+    function saveToken() {
+
+      const token =
+        document
+          .getElementById('token')
+          .value
+          .trim();
+
+      const button =
+        document
+          .getElementById('saveButton');
+
+      const status =
+        document
+          .getElementById('status');
+
+
+      if (!token) {
+
+        status.textContent =
+          'Bot Token을 입력하세요.';
+
+        return;
+      }
+
+
+      button.disabled = true;
+
+      status.textContent =
+        'Telegram Bot 연결을 확인하고 있습니다...';
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function(result) {
+
+            button.disabled = false;
+
+
+            if (!result || !result.ok) {
+
+              status.textContent =
+                '❌ ' +
+                (
+                  result &&
+                  result.message
+                    ? result.message
+                    : '저장에 실패했습니다.'
+                );
+
+              return;
+            }
+
+
+            let botInfo =
+              result.botUsername
+                ? '@' + result.botUsername
+                : result.botName;
+
+
+            status.textContent =
+              '✅ 연결 완료: ' +
+              botInfo;
+
+
+            document
+              .getElementById('token')
+              .value = '';
+
+
+            setTimeout(
+              function() {
+                google.script.host.close();
+              },
+              1000
+            );
+          }
+        )
+
+        .withFailureHandler(
+          function(error) {
+
+            button.disabled = false;
+
+            status.textContent =
+              '❌ ' +
+              (
+                error &&
+                error.message
+                  ? error.message
+                  : '처리 중 오류가 발생했습니다.'
+              );
+          }
+        )
+
+        .saveAndVerifyBotToken(
+          token
+        );
+    }
+
+  </script>
+
+</body>
+</html>
