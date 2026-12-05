@@ -16,3 +16,5 @@ Google Form에 응답이 들어오면 Google Apps Script가 Telegram 알림과 H
 4. 설정을 검사하고 제출 트리거를 설치한 뒤, 새 가상 응답으로 발송을 확인합니다.
 
 [한국어 설치 가이드](docs/SETUP_KO.md)
+
+[MIT License](LICENSE)
