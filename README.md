@@ -10,9 +10,9 @@ Google Form에 응답이 들어오면 Google Apps Script가 Telegram 알림과 H
 
 ## 시작하기
 
-1. 템플릿을 복제하고 Google Form의 응답 저장 위치를 사본으로 지정합니다.
+1. [Google Sheets 템플릿 복제](https://docs.google.com/spreadsheets/d/1u1FKsXRunHIu_1v1C8ds_WUQExvV0UfjPAznlSm8ZVU/copy)에서 사본을 만들고, Google Form 응답 저장 위치로 해당 사본을 선택합니다.
 2. 시트 메뉴에서 **Google Form Alert Template → 초기 설정 / UI 적용**을 실행합니다.
 3. **Setup**에서 응답 탭과 발송 채널을 지정하고, **Fields**에서 알림 항목을 설정합니다. 이메일을 쓸 경우 **Email** 탭에서 메시지를 작성합니다.
-4. 가상 응답으로 발송을 확인한 뒤 제출 트리거를 설치합니다.
+4. 설정을 검사하고 제출 트리거를 설치한 뒤, 새 가상 응답으로 발송을 확인합니다.
 
 [한국어 설치 가이드](docs/SETUP_KO.md)
